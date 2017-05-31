@@ -16,15 +16,15 @@ Content-Type: application/JSON
 ```json
 {
     "Name": "DeviceSimulation",
-    "Status": "OK:...msg...|ERROR:...msg...",  //// The message is optional
+    "Status": "OK:...msg...|ERROR:...msg...",
     "CurrentTime": "datetime ...",
     "StartTime": "datetime ...",
-    "UpTime": "timespan ...",  //// This is specific to the process
-    "UID": "779e748b-fc97-4eb4-adcd-2fbe51df619c",  //// Value generated at bootstrap by each process
-    "Properties": {  //// Used only for debugging, keys might change
+    "UpTime": "timespan ...",
+    "UID": "779e748b-fc97-4eb4-adcd-2fbe51df619c",
+    "Properties": {
         "Simulation": "on|off"
     },
-    "Dependencies": {  //// Used only for debugging, keys might change
+    "Dependencies": {
         "IoTHubManager": "OK:...msg...|ERROR:...msg...",
         "Storage": "OK:...msg...|ERROR:...msg..."
     },
@@ -34,6 +34,14 @@ Content-Type: application/JSON
     }
 }
 ```
+
+* Status: the message is optional
+* UpTime: value specific to the process running, i.e. in case of multiple
+  deployments each instance has a different uptime
+* UID: a unique value in each instance, used mostly for logging correlation
+* Properties: used only for debugging, free form entries
+* Dependencies: health status of the internal dependencies, values used
+  only for debugging
 
 Get list of device types that can be simulated
 ==============================================
@@ -179,15 +187,69 @@ Content-Type: application/JSON
 }
 ```
 
+Creating simulations
+====================
+
+Normally, when creating a simulation, a client doesn't need to speficy the
+simuation Id, and the backend generates a random Id automatically.
+However, the service allows to pass an explicit Id, which can be useful where
+idempotent requests are preferred, e.g. in case of retriable requests.
+
+### Creation with POST
+
+When invoking the API using the POST HTTP method, the service will always
+attempt to create a new simulation, with a random Id. Since the service allows
+to create only one simulation, retrying the request will result in errors
+once the first request has been successfully completed.
+
+```
+POST /v1/simulations
+
+...data...
+```
+
+### Creation with PUT
+
+Whe invoking the API using the PUT HTTP method, the service will attempt
+to modify an existing simulation, creating a new one if the Id does not
+match any existing simulation. When using PUT, the simulation Id is passed
+through the URL. PUT requests are idempotent and don't generate errors when
+retried (unless the payload differs during a retry, in which case the Etag
+mismatch will generate an error).
+
+```
+PUT /v1/simulations/my-custom-id
+
+...data...
+```
+
 Create default simulation
 =========================
 
+The default simulation can be created without passing any input data, in which
+case the simulation created starts immediately. A client can however specify the
+status explicitly if required, for example to create the simulation without
+starting it. The format of the response remains the same.
+
 Visibility: public; Auth: requires Viewer|Admin
+
+### Case 1
 
 Request:
 ```
 POST /v1/simulations?template=default
 Content-Type: application/json; charset=utf-8
+```
+
+### Case 2
+
+Request:
+```
+POST /v1/simulations?template=default
+Content-Type: application/json; charset=utf-8
+```
+```json
+{ "Enabled": false }
 ```
 
 Response:
@@ -222,6 +284,9 @@ Content-Type: application/json; charset=utf-8
 
 Create simulation passing in a list of device types (with count)
 ================================================================
+
+A client can create a simulation different from the default template, for
+instance specifying which device types and how many devices to simulate.
 
 Visibility: public; Auth: requires Viewer|Admin
 
@@ -319,6 +384,12 @@ Content-Type: application/json; charset=utf-8
 Start simulation
 ================
 
+In order to start a simulation, the `Enabled` property needs to be changed to
+`true`. While it's possible to use the PUT HTTP method, and edit the entire
+simulation object, the API supports also the PATCH HTTP method, so that a
+client can send a smaller request. In both cases the client should send the
+correct `Etag`, to manage the optimistic concurrency.
+
 Visibility: public; Auth: requires Admin
 
 Request:
@@ -365,6 +436,12 @@ Content-Type: application/JSON
 
 Stop simulation
 ===============
+
+In order to stop a simulation, the `Enabled` property needs to be changed to
+`false`. While it's possible to use the PUT HTTP method, and edit the entire
+simulation object, the API supports also the PATCH HTTP method, so that a
+client can send a smaller request. In both cases the client should send the
+correct `Etag`, to manage the optimistic concurrency.
 
 Visibility: public; Auth: requires Admin
 
