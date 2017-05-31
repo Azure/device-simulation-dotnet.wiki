@@ -28,7 +28,7 @@ Some example of configuration and script files can be found in the service.
 Each javascript file contains a `getValueAsString` function with the
 following signature:
 
-```
+```javascript
 function getValueAsString(deviceId, frequencyMsecs, currentTime)
 {
     // Example of parameters:
