@@ -93,8 +93,8 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-Create simulation passing in a list of device types (with count)
-================================================================
+Create simulation passing in a list of device types and device count
+====================================================================
 
 A client can create a simulation different from the default template, for
 instance specifying which device types and how many devices to simulate.
@@ -152,8 +152,8 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
-Get details of the running simulation, incl. device types
-=========================================================
+Get details of the running simulation, including device types
+=============================================================
 
 Visibility: public; Auth: requires Viewer|Admin
 
