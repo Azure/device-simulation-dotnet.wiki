@@ -1,6 +1,6 @@
 This service allows to manage a pool of simulated devices, to test the end-to-end flow of device-to-cloud (D2C) telemetry, invoking cloud-to-device (C2D) commands, methods, etc.
 
-Optionals: Prometheus endpoint, Swagger UI.
+The microservice provides a RESTful endpoint to create a simulation (only one), to start and stop the simulation. Each simulation is composed by a set of virtual devices, of different types, sending telemetry and receiving commands.
 
 Repositories:
   [.NET](https://github.com/Azure/device-simulation-dotnet),
@@ -16,6 +16,8 @@ Repositories:
 7. Stop existing simulation
 8. Start existing simulation
 9. Optional: inject event in D2C telemetry, e.g. "spike to temperature"
+
+Optionals: Prometheus endpoint, Swagger UI.
 
 ### Components
 1. Web service: API for the UI to retrieve information and start/stop
