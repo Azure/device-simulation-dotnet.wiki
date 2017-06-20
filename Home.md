@@ -1,6 +1,5 @@
-This service allows to manage a pool of simulated devices, to test the
-end-to-end flow of device-to-cloud (D2C) telemetry flow, invoking commands,
-methods, etc.
+This service allows to manage a pool of simulated devices, to test the end-to-end flow of device-to-cloud (D2C) telemetry, invoking cloud-to-device (C2D) commands, methods, etc.
+
 Optionals: Prometheus endpoint, Swagger UI.
 
 Repositories:
