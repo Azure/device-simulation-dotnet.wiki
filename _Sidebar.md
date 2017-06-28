@@ -3,6 +3,6 @@
 [Device Types](Device-Types)
 
 API specifications:
-* [Service](../wiki/API-Specifications:-Service)
-* [Device Types](../wiki/API-Specifications:-Device-Types)
-* [Simulations](../wiki/API-Specifications:-Simulations)
+* [Service](%5BAPI-Specifications%5D-Service)
+* [Device Types](%5BAPI-Specifications%5D-Device-Types)
+* [Simulations](%5BAPI-Specifications%5D-Simulations)
