@@ -1,6 +1,6 @@
 [Home](Home)
 
-[Device Types](Device-Types)
+[Device Types Specs](Device-Types)
 
 API specifications:
 * [Service](%5BAPI-Specifications%5D-Service)
