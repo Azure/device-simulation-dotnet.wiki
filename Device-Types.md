@@ -1,5 +1,3 @@
-<!-- https://github.com/Azure/device-simulation-dotnet/wiki/Device-Types -->
-
 Each **Simulated Device** belongs to a specific **Device Type**, which defines
 the simulation behavior, for example how frequently telemetry is sent, what
 kind of messages to send, which methods are supported, etc.
@@ -7,6 +5,10 @@ kind of messages to send, which methods are supported, etc.
 **Device types** are defined using a set of JSON configuration files,
 **one file for each device type**, and a set of **Javascript files containing
 the functions** to generate the random data. 
+
+The [DeviceTypes folder](https://github.com/Azure/device-simulation-dotnet/tree/master/Services/data/DeviceTypes)
+contains some example of stateless and stateful functions,
+showing how data can be generated.
 
 Given that device types are defined via configuration and script files, it is
 possible to add new types and customize the data, without rebuilding the
@@ -239,8 +241,8 @@ function main(context, previousState) {
 }
 ```
 
-The [DeviceBehavior](https://github.com/Azure/device-simulation-dotnet/tree/master/Services/data/DeviceBehavior)
-folder contains some example of stateless and stateful functions,
+The [DeviceBehavior folder](https://github.com/Azure/device-simulation-dotnet/tree/master/Services/data/DeviceBehavior)
+contains some example of stateless and stateful functions,
 showing how data can be generated.
 
 The javascript function receives in input a context object which
