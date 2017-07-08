@@ -1,11 +1,16 @@
 Get list of device types that can be simulated
 ==============================================
 
-The list of device types is hardcoded in the service, via a list of
-configuration files. To create a new device type, a configuration file is added
-to the source code and the microservice is re-deployed.
+The list of device types is injected into the service using a list of
+configuration files, which are automatically discovered when the service starts.
 
-Visibility: public; Auth: requires Viewer|Admin
+To create a new device type, a new configuration file is added to the folder
+where the configuration files are stored, and the microservice is restarted or re-deployed.
+
+The service configuration allows to specify the path where the device type files are stored.
+
+* Visibility: public
+* Auth: requires Viewer|Admin
 
 Request:
 ```
