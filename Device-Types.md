@@ -1,10 +1,7 @@
-
-Device type specification
-=========================
-
-Device types are hardcoded in the service, using a list of configuration files,
+Device types are injected into the service using a list of configuration files,
 one file for each device type, and a set of javascript files containing the
 functions to generate the random data.
+
 To create a new device type, a configuration file is added to the source code
 and the microservice is re-deployed.
 
