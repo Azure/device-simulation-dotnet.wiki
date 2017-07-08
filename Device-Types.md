@@ -1,11 +1,11 @@
-Device types are injected into the service using a list of configuration files,
-one file for each device type, and a set of javascript files containing the
-functions to generate the random data.
+**Device types** are injected into the service using a set of configuration files,
+**one file for each device type**, and a set of **javascript files containing the
+functions** to generate the random data.
 
 To create a new device type, a configuration file is added to the source code
 and the microservice is re-deployed.
 
-Each configuration file contains the definition of the simulated device,
+Each configuration file contains the definition of the simulated device type,
 including the following information:
 
 * Device type name: string
