@@ -6,8 +6,6 @@ Repositories:
   [.NET](https://github.com/Azure/device-simulation-dotnet),
   [Java](https://github.com/Azure/device-simulation-java)
 
-TCP port assigned to this web service: 9003
-
 ### Features:
 1. Get list of device types that can be simulated
 2. Create simulation passing in a list of device types (with a number each) to simulate; limit to max 100 devices
