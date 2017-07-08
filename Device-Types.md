@@ -1,10 +1,12 @@
+<!-- https://github.com/Azure/device-simulation-dotnet/wiki/Device-Types -->
+
 Each **Simulated Device** belongs to a specific **Device Type**, which defines
 the simulation behavior, for example how frequently telemetry is sent, what
 kind of messages to send, which methods are supported, etc.
 
 **Device types** are defined using a set of JSON configuration files,
-**one file for each device type**, and a set of **Javascript files containing the
-functions** to generate the random data. 
+**one file for each device type**, and a set of **Javascript files containing
+the functions** to generate the random data. 
 
 Given that device types are defined via configuration and script files, it is
 possible to add new types and customize the data, without rebuilding the
@@ -20,8 +22,8 @@ including the following information:
 * How to generate the telemetry:
     * Frequency: how often to send a telemetry message
     * A template of the message, with placeholders for values to be generated
-    * The schema of the message, used by backend applications to interpret the
-      telemetry
+    * The schema of the message, used by backend applications to interpret
+      the telemetry
 * A list of supported methods
 
 Some example of configuration and script files can be found in the service.
@@ -211,8 +213,9 @@ and returned as in the method response.
 Function script files
 =====================
 
-The application supports functions stored in Javascript files, and executes the scripts at runtime.
-Each Javascript file should contain a `getTelemetry` function, with the following signature:
+The application supports functions stored in Javascript files, and executes
+the scripts at runtime. Each Javascript file should contain a `getTelemetry`
+function, with the following signature:
 
 ```javascript
 function getTelemetry(deviceId, frequencyMsecs, currentTime)
@@ -241,8 +244,9 @@ template. For instance if this is the message template:
 ```
 
 the service will invoke the function `getValueAsString` from the javascript
-file configured for `get_random_temperature` and replace `${get_random_temperature.myValue}`
-with the `myValue` field in the object returned by `getTelemetry()`.
+file configured for `get_random_temperature` and replace
+`${get_random_temperature.myValue}` with the `myValue` field in the object
+returned by `getTelemetry()`.
 
-Note: functions are supposed to be stateless, i.e. any data persisted in memory is
-not carried over from one call to the next.
+Note: functions are supposed to be stateless, i.e. any data persisted in
+memory is not carried over from one call to the next.
