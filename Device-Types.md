@@ -257,19 +257,28 @@ values can be inserted in message templates. For instance if this is the
 message template:
 
 ```
-"{\"temperature\": \"${get_random_temperature.myValue}\" }"
+"{\"temperature\": \"${get_some_value.aValue}\" }"
 ```
 
 the service will invoke the `main()` function from the javascript
 file configured for `get_random_temperature`, and replace
-`${get_random_temperature.myValue}` with the `myValue` field in the object
+`${get_some_value.aValue}` with the `aValue` field in the object
 returned by `main()`:
 
-```javascript
-function main(context, previousState) {
-    // Some logic here, to generate a value 
-    var someValue = ...
+```
+...
+"DeviceBehavior": {
+    "get_some_value": {
+        "Type": "javascript",
+        "Path": "random-value.js"
+    }
+}
+...
+```
 
-    return {myValue: someValue};
+```javascript
+// File: random-value.js
+function main(context, previousState) {
+    return { aValue: Math.random() * 100 };
 }
 ```
