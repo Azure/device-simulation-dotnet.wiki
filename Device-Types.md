@@ -4,7 +4,7 @@ kind of messages to send, which methods are supported, etc.
 
 **Device types** are defined using a set of JSON configuration files,
 **one file for each device type**, and a set of **Javascript files containing
-the functions** to generate the random data. 
+the functions** to generate the random data.
 
 The [DeviceTypes folder](https://github.com/Azure/device-simulation-dotnet/tree/master/Services/data/DeviceTypes)
 contains some example of stateless and stateful functions,
@@ -215,16 +215,22 @@ and returned as in the method response.
 Function script files
 =====================
 
-The application supports functions stored in Javascript files, and executes
-the scripts at runtime. Each Javascript file should contain a `main`
-function, which accepts two optional parameters:
+In order to generate data, it's possible to use functions stored in Javascript
+files, which are loaded and executed at runtime, using
+[Jint](https://github.com/sebastienros/jint), a Javascript interpreter for
+.NET.
+
+The Javascript files must have a `main` function, and accept two optional
+parameters:
+
 1. a context object which contains two properties: `deviceId` and `currentTime`
-2. a previousState object, which is the value returned by the function in the previous call
+2. a previousResult object, which is the value returned by the function in the
+   previous call
 
 ```javascript
-function main(context, previousState) {
+function main(context, previousResult) {
 
-    // Some logic here, to generate a value 
+    // Some logic here, to generate a value
     var result = "unknown";
     if (context.deviceId.indexOf("light")) {
         result = "on";
@@ -242,20 +248,21 @@ function main(context, previousState) {
 ```
 
 The [DeviceBehavior folder](https://github.com/Azure/device-simulation-dotnet/tree/master/Services/data/DeviceBehavior)
-contains some example of stateless and stateful functions,
-showing how data can be generated.
+contains some example of stateless and stateful functions, showing how data
+can be generated.
 
-The javascript function receives in input a context object which
-contains the current time in UTC, and the device ID. This data can
-be useful if the fake data depends on the time and/or the simulated
-device ID.
+The javascript function receives in input a context object which contains the
+current time in UTC, and the device ID. This data can be useful if the fake
+data depends on the time and/or the simulated device ID.
 
-The function receives in input also an object which is the
-previous result returned by the function, for the device. This can
-be useful to create a stateful function.
+The function receives in input also an object which is the previous result
+returned by the function, for the device. This can be useful to create a
+stateful function. In other words, a stateful function would calculate the
+result using the previous result. See the examples in the repository for
+an actual implementation.
 
 The function should return an object, with one or more fields. The field
-values can be inserted in message templates. For instance if this is the
+values can be inserted in message templates. For instance, if this is the
 message template:
 
 ```
@@ -282,5 +289,33 @@ returned by `main()`:
 // File: random-value.js
 function main(context, previousState) {
     return { aValue: Math.random() * 100 };
+}
+```
+
+## Debugging script files
+
+While it's not possible to attach a debugger to the Javascript interpreter,
+it's possible to log information in the service log. For convenience, the
+application provide a `log()` function which can be used to save information
+useful to track and debug the function execution. In cases of syntax errors,
+the interpreter will fail, and the service log will contain some information
+about the `Jint.Runtime.JavaScriptException` exception occurred.
+
+Logging example:
+
+```javascript
+function main(context, previousResult) {
+
+    log("This message will appear in the service logs.");
+
+    log(context.deviceId);
+
+    if (typeof(previousResult) !== "undefined" && previousResult !== null) {
+        log("Previous random value: " + previousResult.rnd);
+    }
+
+    return {
+        rnd: Math.floor((Math.random() * 10) + 1)
+    };
 }
 ```
