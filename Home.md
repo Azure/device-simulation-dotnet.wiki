@@ -1,23 +1,18 @@
-This service allows to manage a pool of simulated devices, to test the end-to-end flow of device-to-cloud (D2C) telemetry, invoking cloud-to-device (C2D) commands, methods, etc.
+This service allows to manage a pool of simulated devices, to test the end-to-end flow of device-to-cloud (D2C) telemetry, invoking cloud-to-device (C2D) methods, etc.
 
 The microservice provides a RESTful endpoint to create a simulation (only one), to start and stop the simulation. Each simulation is composed by a set of virtual devices, of different types, sending telemetry and receiving commands.
 
-Repositories:
-  [.NET](https://github.com/Azure/device-simulation-dotnet),
-  [Java](https://github.com/Azure/device-simulation-java)
-
 ### Features:
 1. Get list of device types that can be simulated
-2. Create simulation passing in a list of device types (with a number each) to simulate; limit to max 100 devices
-3. Create default simulation
-4. Only one simulation can be created
+2. Create simulation passing in a list of device types (with a number each) to simulate
+3. Create the "default" simulation, 2 devices per type
+4. Only one simulation per deployment can be created
 5. Simulations start immediately, unless specified differently
-6. Get details of the running simulation, incl. device types being simulated
+6. Get details of the running simulation
 7. Stop existing simulation
 8. Start existing simulation
-9. Optional: inject event in D2C telemetry, e.g. "spike to temperature"
-
-Optionals: Prometheus endpoint, Swagger UI.
+9. Invoke methods on the devices
+10. Stateful devices, i.e. devices can simulate long-running flows, state machines etc.
 
 ### Components
 1. Web service: API for the UI to retrieve information and start/stop
@@ -25,5 +20,5 @@ Optionals: Prometheus endpoint, Swagger UI.
 3. Simulation actors: background processes sending events
 
 ### Dependencies
-1. IoT Hub Manager: tags, devices
-2. Storage
+1. IoT Hub Manager, used to manage devices
+2. Storage, used to store the simulation status
