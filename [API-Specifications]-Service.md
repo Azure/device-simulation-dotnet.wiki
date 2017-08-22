@@ -16,16 +16,16 @@ Content-Type: application/JSON
 ```json
 {
     "Name": "DeviceSimulation",
-    "Status": "OK:...msg...|ERROR:...msg...",
-    "CurrentTime": "datetime ...",
-    "StartTime": "datetime ...",
-    "UpTime": "timespan ...",
+    "Status": "OK:Alive and well|ERROR:...msg...",
+    "CurrentTime": "2017-08-22T00:27:30+00:00",
+    "StartTime": "2017-08-22T00:26:32+00:00",
+    "UpTime": "88",
     "UID": "779e748b-fc97-4eb4-adcd-2fbe51df619c",
     "Properties": {
         "Simulation": "on|off"
     },
     "Dependencies": {
-        "IoTHubManager": "OK:...msg...|ERROR:...msg...",
+        "IoTHub": "OK|ERROR:...msg...",
         "Storage": "OK:...msg...|ERROR:...msg..."
     },
     "$metadata": {

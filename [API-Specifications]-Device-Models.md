@@ -1,20 +1,17 @@
-Get list of device types that can be simulated
-==============================================
+Get list of device models that can be simulated
+===============================================
 
-The list of device types is injected into the service using a list of
+The list of device models is injected into the service using a list of
 configuration files, which are automatically discovered when the service starts.
 
-To create a new device type, a new configuration file is added to the folder
+To create a new device model, a new configuration file is added to the folder
 where the configuration files are stored, and the microservice is restarted or re-deployed.
 
-The service configuration allows to specify the path where the device type files are stored.
-
-* Visibility: public
-* Auth: requires Viewer|Admin
+The service configuration allows to specify the path where these files are stored.
 
 Request:
 ```
-GET /v1/devicetypes
+GET /v1/devicemodels
 ```
 
 Response:
@@ -26,123 +23,92 @@ Content-Type: application/JSON
 {
   "Items": [
     {
-      "Id": "11110000-1111-0000-0000-000011110000",
+      "Id": "truck-01",
       "Version": "0.0.1",
-      "Name": "Elevator",
-      "Description": "Simulated Elevator with floor number sensor",
-      "Protocol": "HTTP",
-      "DeviceBehavior": {
-        "get_current_floor": {
-          "Type": "javascript",
-          "Path": "elevator-position-sensor.js"
-        },
-        "do_elevator_go_down": {
-          "Type": "javascript",
-          "Path": "elevator-go-down-method.js"
-        },
-        "do_elevator_go_up": {
-          "Type": "javascript",
-          "Path": "elevator-go-up-method.js"
-        }
-      },
-      "Telemetry": {
-        "Messages": [
-          {
-            "Interval": 1000,
-            "Message": "{\"current_floor\": ${get_current_floor.value}}",
-            "MessageSchema": {
-              "Format": "JSON",
-              "Fields": {
-                "current_floor": "Integer"
-              }
-            }
-          }
-        ]
-      },
-      "Methods": {
-        "Start": {
-          "Actions": [
-            "${do_start}"
-          ]
-        }
-      },
-      "$metadata": {
-        "$type": "DeviceType;1",
-        "$uri": "/v1/devicetypes/11110000-1111-0000-0000-000011110000"
-      }
-    },
-    {
-      "Id": "22220000-2222-0000-0000-000022220000",
-      "Version": "0.0.1",
-      "Name": "Chiller",
-      "Description": "Simulated Chiller with temperature and humidity sensors",
+      "Name": "Truck",
+      "Description": "Truck with GPS, speed and cargo temperature sensors",
       "Protocol": "AMQP",
-      "DeviceBehavior": {
-        "get_random_temperature": {
-          "Type": "javascript",
-          "Path": "random-temperature-celsius-sensor.js"
+      "Simulation": {
+        "InitialState": {
+          "online": true,
+          "latitude": 47.445301,
+          "longitude": -122.296307,
+          "speed": 30,
+          "speed_unit": "mph",
+          "cargotemperature": 38,
+          "cargotemperature_unit": "F"
         },
-        "get_random_percentage": {
+        "Script": {
           "Type": "javascript",
-          "Path": "random-percentage-sensor.js"
-        },
-        "get_power_source": {
-          "Type": "javascript",
-          "Path": "chiller-power-sensors.js"
-        },
-        "do_reboot": {
-          "Type": "javascript",
-          "Path": "chiller-reboot-method.js"
-        },
-        "do_upgrade": {
-          "Type": "javascript",
-          "Path": "chiller-upgrade-method.js"
+          "Path": "truck-01-state.js",
+          "Interval": "00:00:05"
         }
       },
-      "Telemetry": {
-        "Messages": [
-          {
-            "Interval": 15000,
-            "Message": "{\"temperature\": ${get_random_temperature.value},\"t_unit\":\"C\",\"humidity\": ${get_random_percentage.value},\"h_unit\":\"%\",\"voltage\": ${get_power_source.voltage},\"v_unit\":\"${get_power_source.voltage_unit}\",\"power\": ${get_power_source.power},\"p_unit\":\"${get_power_source.power_unit}\"}",
-            "MessageSchema": {
-              "Format": "JSON",
-              "Fields": {
-                "temperature": "Double",
-                "humidity": "Integer",
-                "voltage": "Double",
-                "power": "Double",
-                "t_unit": "Text",
-                "h_unit": "Text",
-                "v_unit": "Text",
-                "p_unit": "Text"
-              }
+      "Properties": {
+        "Type": "Truck",
+        "Location": "Field",
+        "Latitude": 47.445301,
+        "Longitude": -122.296307
+      },
+      "Telemetry": [
+        {
+          "Interval": "00:00:03",
+          "MessageTemplate": "{\"latitude\":${latitude},\"longitude\":${longitude}}",
+          "MessageSchema": {
+            "Name": "truck-geolocation;v1",
+            "Format": "JSON",
+            "Fields": {
+              "latitude": "Double",
+              "longitude": "Double"
             }
           }
-        ]
-      },
-      "Methods": {
-        "Reboot": {
-          "Actions": [
-            "${do_reboot}"
-          ]
         },
-        "Upgrade": {
-          "Actions": [
-            "${do_reboot}",
-            "${do_upgrade}",
-            "${do_reboot}"
-          ]
+        {
+          "Interval": "00:00:05",
+          "MessageTemplate": "{\"speed\":${speed},\"speed_unit\":\"${speed_unit}\"}",
+          "MessageSchema": {
+            "Name": "truck-speed;v1",
+            "Format": "JSON",
+            "Fields": {
+              "speed": "Double",
+              "speed_unit": "Text"
+            }
+          }
+        },
+        {
+          "Interval": "00:00:05",
+          "MessageTemplate": "{\"cargotemperature\":${cargotemperature},\"cargotemperature_unit\":\"${cargotemperature_unit}\"}",
+          "MessageSchema": {
+            "Name": "truck-cargotemperature;v1",
+            "Format": "JSON",
+            "Fields": {
+              "cargotemperature": "Double",
+              "cargotemperature_unit": "Text"
+            }
+          }
+        }
+      ],
+      "CloudToDeviceMethods": {
+        "DecreaseCargoTemperature": {
+          "Type": "javascript",
+          "Path": "TBD.js",
+          "Interval": "00:00:00"
+        },
+        "IncreaseCargoTemperature": {
+          "Type": "javascript",
+          "Path": "TBD.js",
+          "Interval": "00:00:00"
         }
       },
       "$metadata": {
-        "$type": "DeviceType;1",
-        "$uri": "/v1/devicetypes/22220000-2222-0000-0000-000022220000"
+        "$type": "DeviceModel;1",
+        "$uri": "/v1/devicemodels/truck-01"
       }
     }
   ],
   "$metadata": {
-    "$type": "DeviceTypeList;1",
-    "$uri": "/v1/devicetypes"
+    "$type": "DeviceModelList;1",
+    "$uri": "/v1/devicemodels"
   }
 }
 ```
