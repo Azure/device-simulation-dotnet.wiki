@@ -1,8 +1,8 @@
 [Home](Home)
 
-[Device Types Specs](Device-Types)
+[Device Models Specs](Device-Models)
 
 API specifications:
 * [Service](%5BAPI-Specifications%5D-Service)
-* [Device Types](%5BAPI-Specifications%5D-Device-Types)
+* [Device Models](%5BAPI-Specifications%5D-Device-Models)
 * [Simulations](%5BAPI-Specifications%5D-Simulations)
