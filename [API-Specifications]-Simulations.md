@@ -16,7 +16,7 @@ POST /v1/simulations
 ...data...
 ```
 
-### Creation with PUT
+### Creation and Editing with PUT
 
 When invoking the API using the PUT HTTP method, the service will attempt
 to modify an existing simulation, creating a new one if the Id does not
