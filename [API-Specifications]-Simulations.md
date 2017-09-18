@@ -306,3 +306,6 @@ Content-Type: application/JSON
   }
 }
 ```
+Modifying a running simulation
+================
+Simulations can be modified by calling PUT and passing the existing simulation ID.  This can be coupled with a GET to pull the existing simulation content, editing it, then calling PUT with the modification(s).
