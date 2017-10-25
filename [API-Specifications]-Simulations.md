@@ -214,7 +214,7 @@ correct `Etag`, to manage the optimistic concurrency.
 
 Request:
 ```
-PATCH /v1/simulation/1
+PATCH /v1/simulations/1
 Content-Type: application/json; charset=utf-8
 ```
 ```json
@@ -267,7 +267,7 @@ Visibility: public; Auth: requires Admin
 
 Request:
 ```
-PATCH /v1/simulation/1
+PATCH /v1/simulations/1
 Content-Type: application/json; charset=utf-8
 ```
 ```json
