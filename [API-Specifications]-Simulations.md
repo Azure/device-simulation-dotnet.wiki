@@ -13,7 +13,20 @@ after the first request has been successfully completed.
 ```
 POST /v1/simulations
 
-...data...
+{
+  "Enabled": <true|false>,
+  "DeviceModels": [
+    {
+      "Id": "<model ID>",
+      "Count": <count>
+    },
+    {
+      "Id": "<model ID>",
+      "Count": <count>
+    },
+    ...
+  ]
+}
 ```
 
 ### Creation and Editing with PUT
@@ -26,9 +39,22 @@ retried (unless the payload differs during a retry, in which case the Etag
 mismatch will generate an error).
 
 ```
-PUT /v1/simulations/my-custom-id
+PUT /v1/simulations/1
 
-...data...
+{
+  "Enabled": <true|false>,
+  "DeviceModels": [
+    {
+      "Id": "<model ID>",
+      "Count": <count>
+    },
+    {
+      "Id": "<model ID>",
+      "Count": <count>
+    },
+    ...
+  ]
+}
 ```
 
 Create default simulation
