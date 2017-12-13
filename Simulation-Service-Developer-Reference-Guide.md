@@ -28,8 +28,8 @@ In order to access the VM, you will need to set a username and password for your
 ## 3. SSH into a VM
 
 * Find your VM's SSH address from the Azure Portal.
-    * Navigate to the VM in the Azure Portal (portal.azure.com > Resource Groups > Select Resource Group for your PCS > Select Virtual Machine)
-    * You can also select "Connect" from your VM's portal page which will display your ssh command.
+  * Go to `Azure portal > [your resource group] > Virtual Machine > Overview`. The address will be listed in the top panel.
+  * You can also select "Connect" from your VM's portal page which will display your ssh command.
 
 * Sign into a VM.
   * Open a bash window.
