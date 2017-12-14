@@ -95,18 +95,18 @@ In order to access the VM, you will need to set a username and password for your
 ## Changing the log level
 
 1. Open a bash terminal.
-1. SSH into the VM using the instructions above in [SSH into a VM](#ssh-into-a-vm)
-1. Navigate to the `/app` folder and edit the environment variables file.
+2. SSH into the VM using the instructions above in [SSH into a VM](#ssh-into-a-vm)
+3. Navigate to the `/app` folder and edit the environment variables file.
     ```bash
     cd /app
     sudo nano env-vars
     ```
-1. Add the following line to the environment variables file. Supported values are ["Debug", "Info", "Warn", "Error"].
+4. Add the following line to the environment variables file. Supported values are ["Debug", "Info", "Warn", "Error"].
   ```bash
   export LOG_LEVEL="[your log level choice]"
   ```
-1. Press control+X to exit and save the file
-1. Restart the service with the new log level with:
+5. Press control+X to exit and save the file
+6. Restart the service with the new log level with:
   ```bash
   sudo ./start.sh
   ```
