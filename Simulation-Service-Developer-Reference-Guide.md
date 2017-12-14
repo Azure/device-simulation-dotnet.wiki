@@ -9,8 +9,22 @@
 
   1. [SSH into a VM](#3-ssh-into-a-vm)
 
+[Viewing Logs](#viewing-logs)
+
+  1. [How to view logs](#how-to-view-logs)
+
+  1. [Copying log files to another machine](#copying-log-files-to-another-machine)
+
+  1. [Changing the log level](#changing-the-log-level)
+
+[Viewing simulated data](#viewing-simulated-data)
+
+1. [Viewing message throughput and connected devices in the Azure Portal](#viewing-message-throughput-and-connected-devices-in-the-azure-portal)
+
+1. [Viewing simulated data using Remote Monitoring V2](#viewing-simulated-data-using-remote-monitoring-v2)
 
 # Accessing the VM
+
 ## 1. Enable SSH in the Network Security Group
 
 * Go to `Azure portal > [your resource group] > Network Security Group > Inbound security rules`.
@@ -108,6 +122,7 @@ In order to access the VM, you will need to set a username and password for your
     ![image](https://user-images.githubusercontent.com/3317135/33967403-386af148-e018-11e7-846a-d0f064eee76b.png)
 
 ## Viewing simulated data using Remote Monitoring V2
+
 If you have a [Remote Monitoring V2](https://github.com/Azure/azure-iot-pcs-remote-monitoring-dotnet) deployment, you can
 enter the hub connection string for the hub from the Remote Monitoring deployment instead of the one deployed with Device Simulation.
 
