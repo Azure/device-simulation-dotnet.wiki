@@ -28,4 +28,4 @@ Content-Type: application/JSON
         "$type": "DeviceProperties;1",
         "$uri": "/v1/deviceProperties"
     }
-}```
+}
