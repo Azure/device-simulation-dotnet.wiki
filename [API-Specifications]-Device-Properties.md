@@ -15,18 +15,17 @@ Content-Type: application/JSON
 ```
 ```json
 {
-    "ReportedProperties": [
-        "Properties.Reported.Type",
-        "Properties.Reported.Firmware",
-        "Properties.Reported.Model",
-        "Properties.Reported.Location",
-        "Properties.Reported.Latitude",
-        "Properties.Reported.Longitude",
-        "Properties.Reported.FirmwareUpdateStatus"
+    "Reported": [
+        "Type",
+        "Firmware",
+        "Model",
+        "Location",
+        "Latitude",
+        "Longitude",
+        "FirmwareUpdateStatus"
     ],
     "$metadata": {
         "$type": "DeviceProperties;1",
         "$uri": "/v1/deviceProperties"
     }
-}
-```
+}```
