@@ -1,6 +1,7 @@
 [Home](Home)
 
 [Device Models Specs](Device-Models)
+
 [Simulation throughput](How-to-increase-the-throughput-of-the-Simulation-Service)
 
 API specifications:
