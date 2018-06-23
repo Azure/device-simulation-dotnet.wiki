@@ -5,7 +5,7 @@ https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-devguide-quotas-throttlin
 
 # Instructions
 
-1.	Resize IoT Hub:
+1.	Resize IoT Hub:  
 a.	Open the Azure portal, go to the Resource Group containing the resources created   
 b.	Change IoT Hub SKU from S2 to S3  
 c.	You might also want to increase the VM size, from 4 cores to 8 cores or more (you can do this later if you don’t reach the desired throughput)  
@@ -20,6 +20,6 @@ c.	Edit Docker Compose file:
 i.	`sudo nano /app/docker-compose.yml`  
 ii.	Uncomment lines 56-57, so that Docker Compose will use the custom configuration file  
 iii.	Save (CTRL+X)  
-3.	Restart the microservices:   
+3.	Restart the microservices:     
 a.	`sudo /app/start.sh`   
  
