@@ -1,0 +1,1 @@
+Most Device Simulation deployments include a chart showing connected devices, created devices, and messages sent using metrics from IoT Hub. However, there are a few situations where this chart will not appear for your simulations.
