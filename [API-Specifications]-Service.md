@@ -22,11 +22,12 @@ Content-Type: application/JSON
     "UpTime": "88",
     "UID": "779e748b-fc97-4eb4-adcd-2fbe51df619c",
     "Properties": {
-        "Simulation": "on|off"
+        "SimulationRunning": "false",
+        "PreprovisionedIoTHub": "true"
     },
     "Dependencies": {
-        "IoTHub": "OK|ERROR:...msg...",
-        "Storage": "OK:...msg...|ERROR:...msg..."
+        "Storage": "OK:...msg...|ERROR:...msg...",
+        "PreprovisionedIoTHub": "OK:...msg...|ERROR:...msg..."
     },
     "$metadata": {
         "$type": "Status;v1",
