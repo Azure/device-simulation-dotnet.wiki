@@ -33,11 +33,13 @@ and how to simulate a device behavior.
             "temperature": 75.0,
             "temperature_unit": "F"
         },
-        "Script": {
+        "Interval": "00:00:10",
+        "Scripts": [
+            {
             "Type": "javascript",
-            "Path": "elevator-01-state.js",
-            "Interval": "00:00:05"
-        }
+            "Path": "elevator-01-state.js"
+            }
+        ]
     },
     "Properties": {
         "Type": "Elevator",
@@ -47,37 +49,13 @@ and how to simulate a device behavior.
     },
     "Telemetry": [
         {
-            "Interval": "00:00:05",
-            "MessageTemplate": "{\"floor\":${floor}}",
+            "Interval": "00:00:10",
+            "MessageTemplate": "{\"floor\":${floor},\"vibration\":${vibration},\"vibration_unit\":\"${vibration_unit}\",\"temperature\":${temperature},\"temperature_unit\":\"${temperature_unit}\"}",
             "MessageSchema": {
                 "Name": "elevator-floor;v1",
                 "Format": "JSON",
                 "Fields": {
                     "floor": "integer"
-                }
-            }
-        },
-        {
-            "Interval": "00:00:05",
-            "MessageTemplate": "{\"vibration\":${vibration},\"vibration_unit\":\"${vibration_unit}\"}",
-            "MessageSchema": {
-                "Name": "elevator-vibration;v1",
-                "Format": "JSON",
-                "Fields": {
-                    "vibration": "double",
-                    "vibration_unit": "text"
-                }
-            }
-        },
-        {
-            "Interval": "00:00:05",
-            "MessageTemplate": "{\"temperature\":${temperature},\"temperature_unit\":\"${temperature_unit}\"}",
-            "MessageSchema": {
-                "Name": "elevator-temperature;v1",
-                "Format": "JSON",
-                "Fields": {
-                    "temperature": "double",
-                    "temperature_unit": "text"
                 }
             }
         }
