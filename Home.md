@@ -3,15 +3,12 @@ This service allows management of a pool of simulated devices.  The primarily ob
 The microservice provides a RESTful endpoint to create a simulation (only one), start, and stop a simulation containing multiple devices. Each simulation is composed of a set of virtual devices of different types.  The devices are registered with an IoTHub, send telemetry, update the twin and receive method calls.
 
 ### Features:
-1. Get list of device models that can be simulated
+1. Create custom device models for use in simulations
 2. Create a simulation for a set of customized device models
-3. Create a "seed" or "default" simulation with 1 devices per model
-4. Only one simulation per deployment can be created
-5. Simulations start immediately, unless specified differently
 6. Get details of the running simulation
 7. Stop existing simulation
 8. Start existing simulation
-9. Invoke methods on the devices
+9. Invoke direct methods on the devices
 10. Stateful devices, i.e. devices can simulate long-running flows, state machines, etc.
 
 ### Components
