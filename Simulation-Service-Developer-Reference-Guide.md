@@ -103,7 +103,7 @@ In order to access the VM, you will need to set a username and password for your
     ```
 4. Add the following line to the environment variables file. Supported values are ["Debug", "Info", "Warn", "Error"].
   ```bash
-  export LOG_LEVEL="[your log level choice]"
+  export PCS_LOG_LEVEL="[your log level choice]"
   ```
 5. Press control+X to exit and save the file
 6. Restart the service with the new log level with:
