@@ -348,16 +348,17 @@ Functions are stored  in Javascript files, which are loaded and executed at
 runtime, using [Jint](https://github.com/sebastienros/jint), a Javascript
 interpreter for .NET.
 
-The Javascript files must have a `main` function, and accept two parameters:
-1. a context object which contains two properties:
+The Javascript files must have a `main` function, and accept three parameters:
+1. a context object which contains the following properties:
     1. `currentTime` as a string with format `yyyy-MM-dd'T'HH:mm:sszzz`
     2. `deviceId`, e.g. "Simulated.Elevator.123"
     3. `deviceModel`, e.g. "Elevator"
-2. a `state` object, which is the value returned by the function in the
-   previous call. This is device state maintained by the simulation service,
+2. a `previousState` object, which is the value returned by the function in the
+   previous call. This device state is maintained by the simulation service,
    and used to generate telemetry messages.
+3. a `previousProperties` object, which is the value that the Simulation service is storing at the time of the function call. This object is stored by the Simulation service and is sent to the IoT Hub as a device-twin update.
 
-The `main` function returns the new device state. Example:
+The `main` function can update both state and properties via calls to `updateState` and `updateProperty`, respectively. Example:
 
 ```javascript
 /*global log*/
