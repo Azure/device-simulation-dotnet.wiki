@@ -76,6 +76,11 @@ and how to simulate a device behavior.
 **Device Model Javascript simulation example**
 
 ```javascript
+/*global log*/
+/*global updateState*/
+/*global updateProperty*/
+/*jslint node: true*/
+
 "use strict";
 
 var floors = 15;
@@ -83,25 +88,35 @@ var floors = 15;
 // Default state
 var state = {
     online: true,
-    floor: 1,
+    floor: 4,
     vibration: 10.0,
     vibration_unit: "mm",
     temperature: 75.0,
     temperature_unit: "F",
-    moving: true
+    moving: false
 };
+
+// Default properties
+var properties = {};
 
 /**
  * Restore the global state using data from the previous iteration.
  *
- * @param previousState The output of main() from the previous iteration
+ * @param previousState device state from the previous iteration
+ * @param previousProperties device properties from the previous iteration
  */
-function restoreState(previousState) {
+function restoreSimulation(previousState, previousProperties) {
     // If the previous state is null, force a default state
-    if (previousState !== undefined && previousState !== null) {
+    if (previousState) {
         state = previousState;
     } else {
         log("Using default state");
+    }
+
+    if (previousProperties) {
+        properties = previousProperties;
+    } else {
+        log("Using default properties");
     }
 }
 
@@ -131,15 +146,20 @@ function varyfloor(current, min, max) {
 
 /**
  * Entry point function called by the simulation engine.
+ * Returns updated simulation state.
+ * Device property updates must call updateProperties() to persist.
  *
- * @param context        The context contains current time, device model and id
- * @param previousState  The device state since the last iteration
+ * @param context             The context contains current time, device model and id
+ * @param previousState       The device state since the last iteration
+ * @param previousProperties  The device properties since the last iteration
  */
-function main(context, previousState) {
+/*jslint unparam: true*/
+function main(context, previousState, previousProperties) {
 
-    // Restore the global state before generating the new telemetry, so that
-    // the telemetry can apply changes using the previous function state.
-    restoreState(previousState);
+    // Restore the global device properties and the global state before
+    // generating the new telemetry, so that the telemetry can apply changes
+    // using the previous function state.
+    restoreSimulation(previousState, previousProperties);
 
     if (state.moving) {
         state.floor = varyfloor(state.floor, 1, floors);
@@ -152,7 +172,7 @@ function main(context, previousState) {
     // 75 +/- 1%,  Min 25, Max 100
     state.temperature = vary(75, 1, 25, 100);
 
-    return state;
+    updateState(state);
 }
 ```
 
@@ -340,13 +360,33 @@ The Javascript files must have a `main` function, and accept two parameters:
 The `main` function returns the new device state. Example:
 
 ```javascript
-function main(context, state) {
+/*global log*/
+/*global updateState*/
+/*global updateProperty*/
+/*global sleep*/
+/*jslint node: true*/
 
-    // Use context if the simulation depends on
-    // time or device details.
-    // Execute some logic, updating 'state'
+"use strict";
 
-    return state;
+/**
+ * Entry point function called by the simulation engine.
+ *
+ * @param context        The context contains current time, device model and id
+ * @param previousState  The device state since the last iteration
+ * @param previousProperties  The device properties since the last iteration
+ */
+/*jslint unparam: true*/
+function main(context, previousState, previousProperties) {
+
+    log("Starting 'EmergencyValveRelease' JavaScript method simulation.");
+
+    var state = {   
+        simulation_state: "normal_pressure",
+        pressure: 150
+    };
+    updateState(state);
+
+    log("'Emergency Valve Release' JavaScript method simulation completed.");
 }
 ```
 
@@ -362,7 +402,7 @@ about the `Jint.Runtime.JavaScriptException` exception occurred.
 Logging example:
 
 ```javascript
-function main(context, state) {
+function main(context, previousState, previousProperties) {
 
     log("This message will appear in the service logs.");
 
@@ -374,6 +414,6 @@ function main(context, state) {
 
     // ...
 
-    return state;
+    updateState(state);
 }
 ```
