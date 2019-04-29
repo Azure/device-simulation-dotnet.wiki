@@ -134,7 +134,7 @@ Content-Type: application/json; charset=utf-8
 ```json
 {
   "Enabled": true,
-  "DeviceTypes": [
+  "DeviceModels": [
     {
       "Id": "truck-01",
       "Count": 3
@@ -161,7 +161,7 @@ Content-Type: application/json; charset=utf-8
   "Etag": "cec0722b205740",
   "Id": "1",
   "Enabled": true,
-  "DeviceTypes": [
+  "DeviceModels": [
     {
       "Id": "truck-01",
       "Count": 3
@@ -203,7 +203,7 @@ Content-Type: application/json; charset=utf-8
   "Etag": "cec0722b205740",
   "Id": "1",
   "Enabled": true,
-  "DeviceTypes": [
+  "DeviceModels": [
     {
       "Id": "truck-01",
       "Count": 3
@@ -258,7 +258,7 @@ Content-Type: application/JSON
   "Etag": "8602d62c271760",
   "Id": "1",
   "Enabled": true,
-  "DeviceTypes": [
+  "DeviceModels": [
     {
       "Id": "truck-01",
       "Count": 3
@@ -311,7 +311,7 @@ Content-Type: application/JSON
   "Etag": "930a9aea201193",
   "Id": "1",
   "Enabled": false,
-  "DeviceTypes": [
+  "DeviceModels": [
     {
       "Id": "truck-01",
       "Count": 3
