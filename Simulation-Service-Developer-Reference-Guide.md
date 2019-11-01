@@ -3,9 +3,7 @@
 
 [SSH into a VM](#ssh-into-a-vm)
 
-  1. [Enable SSH in the Network Security Group](#1-enable-ssh-in-the-network-security-group)
-
-  1. [Set username and password for VM](#2-set-username-and-password-for-vm)
+  1. [Reset the username and password for The VMSS deploymnet](#2-set-username-and-password-for-vm)
 
   1. [SSH into a VM](#3-ssh-into-a-vm)
 
