@@ -91,7 +91,7 @@ In order to access the VM, you will need to set a username and password for your
 
 1. Write the logs for a container to disk:
     ```bash
-    docker logs <containerid> >& simlog.log
+    docker logs <containerid> > simlog.log
     ```
 1. Ensure the log data is present:
     ```bash
