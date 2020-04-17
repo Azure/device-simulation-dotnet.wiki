@@ -58,7 +58,7 @@ In order to access the VM, you will need to set a username and password for your
   * To sign into a VM using bash, use the new username (from above) followed by the IP address of the VM and enter the new sign in credentials.
 
   ```bash
-  ssh myusername@12.34.567.890
+  ssh myusername@<VM IP address>
   ```
 
 # Viewing Logs
@@ -86,21 +86,21 @@ In order to access the VM, you will need to set a username and password for your
 1. SSH into the VM using the instructions above in [SSH into a VM](#ssh-into-a-vm)
 1. Obtain root account access: `sudo su`
 1. Find your container name or id with `docker ps`.
-1. Obtain the container ID for the microservice that you would like the logs of (most of the time, this will be the device-simulation-dotnet container:
+1. Obtain the container ID for the microservice that you would like the logs of (most of the time, this will be the device-simulation-dotnet container):
 ![image](https://user-images.githubusercontent.com/5828480/68061414-fb820280-fcc1-11e9-829d-f6cc9bd3f13c.png)
 
 1. Write the logs for a container to disk:
     ```bash
-    docker logs <containerid> > simlog.log
+    docker logs <containerid> > mylogs.log
     ```
 1. Ensure the log data is present:
     ```bash
-    sudo nano container.log
+    sudo nano mylogs.log
     ```
 1. Open a second bash terminal on your local machine.
 1. Copy the file local:
     ```bash
-    scp <username>@<vm ip>:container.log c:/temp/container.log
+    scp <username>@<vm ip>:mylogs.log c:/temp/mylogs.log
     ```
 
 ## Changing the log level
